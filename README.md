@@ -1,6 +1,8 @@
 # dependency-checker-js
 
-Node.js CLI inspired by **[unclebob/dependency-checker](https://github.com/unclebob/dependency-checker)** (Clojure). It reads a **JSON** config whose keys mirror the EDN tool (`allowed-dependencies`, `forbidden-dependencies`, …), discovers **components** from the second path segment under `source-path`, scans static `import` / `require`, and reports **violations**, **cycles**, and **instability / distance** metrics.
+Node.js CLI inspired by **[unclebob/dependency-checker](https://github.com/unclebob/dependency-checker)** (Clojure). It reads a **JSON** config whose keys mirror the EDN tool (`allowed-dependencies`, `forbidden-dependencies`, …), discovers **components** from the first directory segment under `source-path` (e.g. `src/ui/file.js` → `ui`), scans static `import` / `require`, and reports **violations**, **cycles**, and **instability / distance** metrics.
+
+**Standalone repository** — ship and evolve this checker outside any application repo. It **only reads** your source files; it writes **`dependency-checker.json`** when you run **`--init`** / **`--force-init`** (policy file), not your product code.
 
 ## Usage
 
