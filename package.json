@@ -1,0 +1,23 @@
+{
+  "name": "dependency-checker-js",
+  "version": "0.1.0",
+  "description": "JavaScript component boundary checker inspired by unclebob/dependency-checker.",
+  "type": "module",
+  "bin": {
+    "dependency-checker-js": "./bin/dependency-checker-js.mjs"
+  },
+  "scripts": {
+    "test:unit": "node --test test/parse-args.test.mjs test/config.test.mjs test/discover.test.mjs test/imports.test.mjs test/cycles.test.mjs test/analyze.test.mjs test/report.test.mjs test/run-check.test.mjs test/cli-main.test.mjs test/cli-extra.test.mjs test/cli-smoke.test.mjs",
+    "test:gherkin": "cucumber-js",
+    "test": "npm run test:unit && npm run test:gherkin",
+    "test:coverage": "c8 --include='src/**/*.mjs' --reporter=text-summary --check-coverage --lines 90 npm run test:unit"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "@cucumber/cucumber": "^11.3.0",
+    "c8": "^10.1.3"
+  }
+}
